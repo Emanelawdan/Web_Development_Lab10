@@ -22,6 +22,24 @@ app.get("/books", async (req, res) => {
     res.json(books);
 });
 
+app.get("/books/:id", async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({
+            message: "Invalid book ID"
+        });
+    }
+
+    const book = await Book.findById(req.params.id);
+
+    if (!book) {
+        return res.status(404).json({
+            message: "Book not found"
+        });
+    }
+
+    res.json(book);
+});
+
 app.post("/books", async (req, res) => {
     const { title, author, year } = req.body;
 
